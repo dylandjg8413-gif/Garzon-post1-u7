@@ -1,70 +1,52 @@
-# Rizo_Post1_U7
-# NotifyMe (Unidad 7)
+# Garzon_Post1_U7
 
-## Descripción
+Descripción
 
-Este proyecto corresponde al laboratorio de la Unidad 7, en el cual se implementa el manejo de permisos en tiempo de ejecución, la configuración de canales de notificación y la integración de notificaciones push mediante Firebase Cloud Messaging (FCM).
+Este proyecto corresponde al desarrollo de la Unidad 7, enfocado en la implementación de notificaciones en Android, manejo de permisos en tiempo de ejecución y comunicación con servicios externos.
 
-La aplicación está diseñada para gestionar correctamente el permiso de notificaciones, garantizando que la funcionalidad no falle en caso de que el usuario lo rechace, y ofreciendo una experiencia de usuario adecuada.
+La aplicación permite gestionar correctamente el permiso de notificaciones, crear distintos canales según el tipo de alerta y recibir mensajes en tiempo real mediante Firebase Cloud Messaging (FCM), asegurando un comportamiento estable incluso cuando el usuario restringe permisos.
 
----
-
-## Objetivo
+Objetivo
 
 Desarrollar una aplicación Android que permita:
 
-* Solicitar el permiso de notificaciones usando Activity Result API
-* Configurar canales de notificación compatibles con Android 8 o superior
-* Recibir notificaciones push desde Firebase
-* Manejar correctamente los casos en los que el permiso es denegado
+Solicitar permisos de notificación de forma dinámica
+Configurar múltiples canales de notificación
+Recibir mensajes push desde Firebase
+Garantizar funcionamiento aunque el usuario rechace permisos
 
----
+Tecnologías utilizadas
+Kotlin
+Android Studio
+Firebase Cloud Messaging (FCM)
+Activity Result API
+Notification Channels
+WorkManager
 
-## Tecnologías utilizadas
-
-* Kotlin
-* Android Studio
-* Firebase Cloud Messaging
-* Activity Result API
-* Notification Channels
-* WorkManager
-
----
-
-## Permisos utilizados
-
-```xml
+Permisos utilizados
 <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 <uses-permission android:name="android.permission.INTERNET"/>
-```
 
----
+Canales de notificación
 
-## Canales de notificación
+Se configuraron tres tipos de canales:
 
-Se implementaron tres canales de notificación:
+general_channel → Notificaciones informativas
+priority_channel → Notificaciones importantes
+background_channel → Notificaciones silenciosas
 
-* channel_general: utilizado para avisos generales
-* channel_urgent: utilizado para alertas importantes
-* channel_silent: utilizado para procesos en segundo plano sin interrupciones
+Cada canal cuenta con su nivel de importancia, sonido y comportamiento definido.
 
-Cada canal fue configurado con su respectiva importancia, nombre y descripción.
+Configuración de Firebase
 
----
+Para habilitar las notificaciones push se realizaron los siguientes pasos:
 
-## Configuración de Firebase
-
-Para el funcionamiento de las notificaciones push se realizó la siguiente configuración:
-
-1. Creación del proyecto en Firebase Console
-2. Registro de la aplicación Android con su package name
-3. Descarga del archivo google-services.json
-4. Ubicación del archivo en la carpeta app/ del proyecto
-5. Configuración de dependencias en Gradle
-
-### Dependencias principales
-
-```kotlin
+Creación del proyecto en Firebase
+Registro de la app Android
+Descarga del archivo google-services.json
+Ubicación en la carpeta app/
+Configuración de Gradle
+Dependencias principales
 plugins {
     id("com.google.gms.google-services")
 }
@@ -73,91 +55,71 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:32.7.0"))
     implementation("com.google.firebase:firebase-messaging-ktx")
 }
-```
 
----
+Ejecución del proyecto
+Clonar el repositorio
+Abrir en Android Studio
+Sincronizar Gradle
+Ejecutar en emulador o dispositivo
 
-## Ejecución del proyecto
+Resultados y pruebas
 
-Para ejecutar el proyecto se deben seguir los siguientes pasos:
+Checkpoint 1: Permisos y configuración
+Solicitud correcta del permiso de notificaciones
+Manejo de respuesta del usuario
+Canales visibles en configuración del sistema
+Configuración funcional de cada canal
 
-1. Clonar el repositorio
-2. Abrir el proyecto en Android Studio
-3. Sincronizar Gradle
-4. Ejecutar la aplicación en un dispositivo o emulador
+Evidencia:
 
----
+![Checkpoint 1](screenshots/1.jpeg)
 
-## Resultados y pruebas
+Checkpoint 2: Notificaciones push
+Token FCM generado correctamente
+Recepción de notificaciones desde Firebase
+Clasificación adecuada por canal
+Interacción abre la aplicación
 
-### Checkpoint 1: Permisos y canales
+Evidencia:
 
-* El permiso POST_NOTIFICATIONS fue declarado correctamente
-* Se implementó el diálogo explicativo cuando el permiso es denegado
-* Los canales de notificación son visibles en la configuración del dispositivo
-* Cada canal presenta su configuración adecuada
+![Checkpoint 2](screenshots/2.jpeg)
 
-Evidencias en: capturas/checkpoint1
+Checkpoint 3: Manejo de denegación
+La app no falla si el usuario rechaza permisos
+Se muestra mensaje informativo
+Se permite reintentar solicitud
 
----
+Evidencia:
 
-### Checkpoint 2: Notificaciones FCM
+![Checkpoint 3](screenshots/3.jpeg)
 
-* El token FCM se muestra en Logcat con la etiqueta "FCM"
-* Se logró recibir notificaciones desde Firebase Console
-* Las notificaciones con tipo "urgent" se asignan correctamente al canal de alta prioridad
-* Al interactuar con la notificación se abre la aplicación
+Checkpoint 4: Funcionamiento general
+Flujo completo sin errores
+Notificaciones funcionando correctamente
+Experiencia de usuario estable
 
-Evidencias en: capturas/checkpoint2
+Evidencia:
 
----
+![Checkpoint 4](screenshots/4.jpeg)
 
-### Checkpoint 3: Manejo de permiso denegado
-
-* La aplicación continúa funcionando aun cuando el permiso es rechazado
-* Se muestra un mensaje explicativo al volver a solicitar el permiso
-* El usuario puede cancelar sin que se genere ningún error
-
-Evidencias en: capturas/checkpoint3
-
----
-
-## Estructura del proyecto
-
+Estructura del proyecto
 app/
 ├── src/main/
 │   ├── java/
-│   │   ├── PermissionManager.kt
-│   │   ├── NotificationChannelManager.kt
-│   │   ├── NotifyMeMessagingService.kt
-│   │   ├── NotifyMeApp.kt
+│   │   ├── PermissionHandler.kt
+│   │   ├── NotificationManagerHelper.kt
+│   │   ├── MessagingService.kt
+│   │   ├── AppController.kt
 │   │   └── MainActivity.kt
 │   ├── AndroidManifest.xml
 │   └── res/
-capturas/
+screenshots/
 README.md
-
----
-
-## Buenas prácticas aplicadas
-
-* Uso de APIs modernas sin métodos deprecados
-* Separación de responsabilidades en diferentes clases
-* Manejo adecuado del flujo de permisos
-* Organización clara del código
-
----
-
-## Commits realizados
-
-* Agrega permisos de notificación
-* Implementa canales de notificación
-* Integra Firebase Cloud Messaging
 
 ---
 
 ## Conclusión
 
-El desarrollo de este laboratorio permitió comprender la importancia del manejo adecuado de permisos en Android, así como la correcta configuración de notificaciones y su integración con servicios externos como Firebase. Además, se garantizó que la aplicación mantuviera estabilidad y una experiencia de usuario adecuada en diferentes escenarios.
+El proyecto permite comprender la implementación correcta de notificaciones en Android, integrando tanto permisos como servicios externos. Se garantiza estabilidad, organización del código y una experiencia de usuario adecuada en diferentes escenarios.
 
 
